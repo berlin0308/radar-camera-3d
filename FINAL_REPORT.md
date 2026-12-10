@@ -25,19 +25,9 @@ I built the system on a handheld rig from the CMU WiSE Lab, with a LiDAR as grou
 
 *Figure 1. Nine radar points and one photograph, and four ways to fill them. Rows: 3D view, depth (near is white), statue close-up. The outline is orange where it stands out in colour and blue where it does not. Error against the LiDAR under each panel.*
 
-```mermaid
-flowchart LR
-    A["Raw radar samples"] --> B["Range, Doppler, angle"]
-    B --> C["Detected points"]
-    C --> D["Calibration to LiDAR and camera"]
-    D --> E["Static points over a walk"]
-    D --> F["Seeds in one camera frame"]
-    F --> G["Image-guided fill"]
-    E --> H["Score against LiDAR"]
-    G --> H
-```
+![Figure 2](figures/overview.png)
 
-*Figure 2. The pipeline. Radar points go through the calibration. Over a walk, the static ones are stacked into a 3D cloud. In one camera frame, they become seeds for a dense depth map. Both are scored against the LiDAR.*
+*Figure 2. The pipeline, with a real output at each stage. Radar points go through the calibration. Over a walk, the static ones are stacked into a 3D cloud. In one camera frame, they become seeds for a dense depth map. Both are scored against the LiDAR.*
 
 ## 2. Background
 
