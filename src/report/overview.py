@@ -69,7 +69,7 @@ def main(out=FIG / "overview.png"):
     thumb(ax, "lidar", 46, 650, 224, 796)
 
     # radar chain
-    box(ax, 300, 40, 330, 300, ORANGE, "Radar chain", "my code, raw samples to points", "§2")
+    box(ax, 300, 40, 330, 300, ORANGE, "Radar chain", "my code, raw samples to points")
     for i, s in enumerate(["range", "Doppler", "angle", "CFAR"]):
         x = 316 + i * 76
         ax.add_patch(FancyBboxPatch((x, 112), 68, 30, boxstyle="round,pad=0,rounding_size=6", fc="#fff4ea", ec=ORANGE, lw=1.2, zorder=4))
@@ -80,18 +80,18 @@ def main(out=FIG / "overview.png"):
     ax.text(465, 325, "~12 points / frame (r, θ, v)", fontsize=11, color=ORANGE, ha="center", zorder=5)
 
     # learned model, for comparison only
-    box(ax, 300, 590, 330, 220, GREY, "GRT, learned", "released model, run unchanged", "§7", dashed=True)
+    box(ax, 300, 590, 330, 220, GREY, "GRT, learned", "released model, run unchanged", dashed=True)
     thumb(ax, "grt", 316, 660, 614, 796)
 
     # calibration
-    box(ax, 690, 250, 250, 300, INK, "Calibration", "a flat board is a mirror", "§3")
+    box(ax, 690, 250, 250, 300, INK, "Calibration", "a flat board is a mirror")
     thumb(ax, "calib", 706, 316, 924, 506)
     ax.text(815, 530, "radar → LiDAR → camera", fontsize=11.5, color=INK, ha="center", zorder=5)
 
     # two outputs
-    box(ax, 1000, 40, 570, 300, ORANGE, "Walking: a 3D point cloud", "poses from the LiDAR; keep points whose Doppler fits my motion", "§4")
+    box(ax, 1000, 40, 570, 300, ORANGE, "Walking: a 3D point cloud", "poses from the LiDAR; keep points whose Doppler fits my motion")
     thumb(ax, "walk", 1016, 108, 1554, 326)
-    box(ax, 1000, 390, 570, 290, BLUE, "Standing: a dense depth map", "radar seeds on one image row, filled by the image; 1 or 7 heights", "§5–6")
+    box(ax, 1000, 390, 570, 290, BLUE, "Standing: a dense depth map", "radar seeds on one image row, filled by the image; 1 or 7 heights")
     thumb(ax, "dense", 1016, 458, 1554, 668)
 
     # scoring
